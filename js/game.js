@@ -527,31 +527,33 @@
       <p class="score">Final score: ${S.xp} XP · ${gemCount()}/${L.length} gems</p>
       <div class="row center foot"><button class="btn alt" data-go="title">Play again</button><button class="btn alt" data-go="map">Back to map</button><button class="btn" data-go="won">Contact me</button></div>
       <div class="credit">
-        <p class="dev">Developed with <span class="love" role="img" aria-label="love">${svg('heart')}</span> <span class="by">by
-          <a class="maker" href="http://amrelbrolosy.com/" target="_blank" rel="noopener">Amr El-Brolosy</a></span></p>
+        ${[['Designed', 'Raef Alaa', 'https://www.instagram.com/raef.alaa'], ['Developed', 'Amr El-Brolosy', 'http://amrelbrolosy.com/']]
+          .map(([did, name, url]) => `<p>${did} with <span class="love" role="img" aria-label="love">${svg('heart')}</span> <span class="by">by
+            <a class="maker" href="${url}" target="_blank" rel="noopener">${name}</a></span></p>`).join('<span class="dash" aria-hidden="true">-</span>')}
       </div>
     </section>`;
     const beat = setInterval(() => { if (!document.hidden) Sound.play('heart'); }, 1100);
     cleanup.push(() => clearInterval(beat));
-    // little sparkles that pop up at random spots around the developer's name
+    // little sparkles that pop up at random spots around the designer's and developer's names
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const maker = $('.maker');
-      let timer;
-      const sparkle = () => {
-        if (!document.hidden) {
-          const s = document.createElement('i');
-          s.className = 'twink'; s.setAttribute('aria-hidden', 'true');
-          s.style.left = (Math.random() * 110 - 5) + '%';
-          s.style.top = (Math.random() * 120 - 10) + '%';
-          s.style.setProperty('--sz', (8 + Math.random() * 11) + 'px');
-          s.style.setProperty('--c', ['#f4a52c', '#fbeabb', '#ffffff'][Math.random() * 3 | 0]);
-          maker.appendChild(s);
-          setTimeout(() => s.remove(), 900);
-        }
-        timer = setTimeout(sparkle, 140 + Math.random() * 360);
-      };
-      sparkle();
-      cleanup.push(() => clearTimeout(timer));
+      $$('.maker').forEach(maker => {
+        let timer;
+        const sparkle = () => {
+          if (!document.hidden) {
+            const s = document.createElement('i');
+            s.className = 'twink'; s.setAttribute('aria-hidden', 'true');
+            s.style.left = (Math.random() * 110 - 5) + '%';
+            s.style.top = (Math.random() * 120 - 10) + '%';
+            s.style.setProperty('--sz', (8 + Math.random() * 11) + 'px');
+            s.style.setProperty('--c', ['#f4a52c', '#fbeabb', '#ffffff'][Math.random() * 3 | 0]);
+            maker.appendChild(s);
+            setTimeout(() => s.remove(), 900);
+          }
+          timer = setTimeout(sparkle, 140 + Math.random() * 360);
+        };
+        sparkle();
+        cleanup.push(() => clearTimeout(timer));
+      });
     }
     FX.confetti();
     guide('');
